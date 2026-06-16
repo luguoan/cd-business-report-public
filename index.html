@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成都公司2026年1-5月经营分析报告</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1"></script>
+<style>
+:root{--bg:#f0f2f5;--card:#fff;--header-bg:#0d2137;--primary:#1a56db;--success:#059669;--danger:#dc2626;--warning:#d97706;--purple:#7c3aed;--text:#1f2937;--text-muted:#6b7280;--border:#e5e7eb;--gap:16px;--radius:10px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.container{max-width:1440px;margin:0 auto;padding:var(--gap)}
+.header{background:linear-gradient(135deg,#0d2137 0%,#1a3a5c 100%);color:#fff;padding:28px 32px;border-radius:var(--radius);margin-bottom:var(--gap);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.header h1{font-size:24px;font-weight:700;letter-spacing:1px}
+.header .subtitle{font-size:14px;color:rgba(255,255,255,0.7)}
+.header .date-badge{background:rgba(255,255,255,0.15);padding:6px 16px;border-radius:20px;font-size:13px}
+.nav-tabs{display:flex;gap:4px;margin-bottom:var(--gap);background:var(--card);border-radius:var(--radius);padding:4px;box-shadow:0 1px 3px rgba(0,0,0,0.06);overflow-x:auto}
+.nav-tabs button{flex:1;min-width:90px;padding:10px 14px;border:none;background:none;font-size:13px;font-weight:500;color:var(--text-muted);cursor:pointer;border-radius:7px;transition:all 0.2s;white-space:nowrap}
+.nav-tabs button:hover{color:var(--text);background:#f3f4f6}
+.nav-tabs button.active{color:#fff;background:var(--primary)}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--gap);margin-bottom:var(--gap)}
+.kpi-card{background:var(--card);border-radius:var(--radius);padding:20px 24px;box-shadow:0 1px 3px rgba(0,0,0,0.06);border-top:3px solid transparent;transition:transform 0.2s}
+.kpi-card:hover{transform:translateY(-2px)}
+.kpi-card.r{border-top-color:#1a56db}.kpi-card.g{border-top-color:#059669}.kpi-card.o{border-top-color:#d97706}.kpi-card.p{border-top-color:#7c3aed}.kpi-card.rd{border-top-color:#dc2626}
+.kpi-label{font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.kpi-value{font-size:26px;font-weight:700;margin-bottom:2px;text-align:center}
+.kpi-sub{font-size:13px;text-align:center}.kpi-sub.good{color:var(--success)}.kpi-sub.bad{color:var(--danger)}.kpi-sub.warn{color:var(--warning)}
+.section{background:var(--card);border-radius:var(--radius);padding:24px;margin-bottom:var(--gap);box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.section-title{font-size:16px;font-weight:600;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--border);display:flex;align-items:center;gap:8px}
+.section-title .dot{width:8px;height:8px;background:var(--primary);border-radius:50%;display:inline-block}
+.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:var(--gap)}
+.chart-wrap{position:relative;height:320px;padding:8px 0}
+.chart-wrap canvas{max-height:100%}
+.chart-wrap h4{font-size:13px;color:var(--text-muted);margin-bottom:8px}
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table thead th{text-align:center;padding:10px 12px;background:#f8fafc;border-bottom:2px solid var(--border);color:var(--text-muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;white-space:nowrap}
+.data-table tbody td{text-align:center;padding:10px 12px;border-bottom:1px solid #f3f4f6}
+.data-table tbody tr:hover{background:#f9fafb}
+.data-table .num{text-align:center;font-variant-numeric:tabular-nums}
+.data-table .highlight-row{background:#eff6ff}
+.analysis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:var(--gap)}
+.vs-grid{display:grid;grid-template-columns:1fr 60px 1fr;gap:var(--gap);align-items:start}
+.vs-divider{display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:var(--text-muted);padding-top:40px}
+.analysis-card{border:1px solid var(--border);border-radius:8px;padding:16px;border-left:4px solid var(--primary)}
+.analysis-card.danger{border-left-color:var(--danger)}.analysis-card.warning{border-left-color:var(--warning)}.analysis-card.success{border-left-color:var(--success)}.analysis-card.good{border-left-color:var(--success)}.analysis-card.bad{border-left-color:var(--danger)}
+.analysis-card h4{font-size:14px;margin-bottom:8px}
+.analysis-card .card-item{font-size:13px;color:var(--text-muted);line-height:1.7;margin-bottom:6px;padding-left:4px}
+.analysis-card .card-item .n{display:inline-block;width:18px;height:18px;line-height:18px;text-align:center;border-radius:50%;font-size:11px;color:#fff;margin-right:6px;flex-shrink:0}
+.analysis-card .card-item .n.green{background:var(--success)}.analysis-card .card-item .n.red{background:var(--danger)}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;color:#fff;font-weight:500}
+.badge-red{background:#dc2626}.badge-yellow{background:#d97706}.badge-green{background:#059669}.badge-blue{background:#1a56da}.badge-purple{background:#7c3aed}.badge-gray{background:#6b7280}
+.pipeline-note{background:#eff6ff;border-left:3px solid #1a56da;padding:10px 14px;border-radius:4px;margin-top:12px;font-size:12px;color:#1e40af;line-height:1.6}
+.trend-note{background:#fef3c7;border-left:3px solid #d97706;padding:10px 14px;border-radius:4px;margin-top:12px;font-size:12px;color:#92400e;line-height:1.6}
+.gap-sm{height:12px}
+@media print{body{background:#fff}.header{background:#0d2137!important;-webkit-print-color-adjust:exact}.section{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.kpi-card{box-shadow:none;border:1px solid #ddd}@page{margin:1cm}}
+@media(max-width:768px){
+  .chart-grid{grid-template-columns:1fr}
+  .kpi-row{grid-template-columns:repeat(2,1fr)}
+  .nav-tabs{flex-wrap:nowrap}
+  .header{padding:20px}.header h1{font-size:18px}
+  .vs-grid{grid-template-columns:1fr}
+  .vs-divider{display:none}
+  .chart-wrap{height:260px}
+}
+.data-check{background:#fef3c7;border-left:3px solid #d97706;padding:12px 16px;border-radius:4px;margin-bottom:12px;font-size:13px;color:#92400e}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header"><div><h1>成都公司 · 2026年1-5月经营分析报告</h1><div class="subtitle">数据截止：2026年5月31日 &nbsp;|&nbsp; 报告生成：2026年6月16日</div></div><div class="date-badge">📊 向老板汇报专用</div></div>
+
+<div class="nav-tabs">
+<button class="active" onclick="switchTab('overview')">📋 经营概览</button>
+<button onclick="switchTab('trend')">📈 趋势分析</button>
+<button onclick="switchTab('product')">🏷 产品结构</button>
+<button onclick="switchTab('team')">👥 团队人效</button>
+<button onclick="switchTab('recruit')">🎯 招聘运营</button>
+<button onclick="switchTab('cost')">💰 成本分析</button>
+<button onclick="switchTab('customer')">🤝 客户开发</button>
+<button onclick="switchTab('outsource')">🏗 外包运营</button>
+<button onclick="switchTab('summary')">📝 总结展望</button>
+</div>
+
+<!-- KPI Row -->
+<div class="kpi-row">
+<div class="kpi-card r"><div class="kpi-label">累计营收</div><div class="kpi-value">2,810<span style="font-size:16px;font-weight:400">万</span></div><div class="kpi-sub good">超目标 +428万 (33.87%)</div></div>
+<div class="kpi-card g"><div class="kpi-label">累计毛利</div><div class="kpi-value">111.8<span style="font-size:16px;font-weight:400">万</span></div><div class="kpi-sub bad">缺口 13.2万 (28.18%)</div></div>
+<div class="kpi-card o"><div class="kpi-label">累计净利</div><div class="kpi-value">4.8<span style="font-size:16px;font-weight:400">万</span></div><div class="kpi-sub bad">仅完成7.34% · 缺口11万</div></div>
+<div class="kpi-card p"><div class="kpi-label">新签大客户</div><div class="kpi-value">1<span style="font-size:16px;font-weight:400">个</span></div><div class="kpi-sub bad">完成率20% · 缺口4个</div></div>
+<div class="kpi-card rd"><div class="kpi-label">月均人效</div><div class="kpi-value">1.72<span style="font-size:16px;font-weight:400">万/人</span></div><div class="kpi-sub warn">5月降至1.07万/人</div></div>
+</div>
+
+<!-- ====== TAB 1: 经营概览 ====== -->
+<div id="tab-overview" class="tab-content">
+<div class="data-check">⚠️ <b>数据校验说明：</b>表2「月度利润表」5月毛利显示为15（公式错误），已根据表1「5月毛利」脚步数据修正为160,587。业务员归属统一以5月数据为准。</div>
+
+<div class="section"><div class="section-title"><span class="dot"></span>年度目标完成总览</div>
+<table class="data-table"><thead><tr><th>指标</th><th>年度目标</th><th>1-5月应完成</th><th>1-5月实际</th><th>应完成进度</th><th>实际进度</th><th>缺口</th><th>状态</th></tr></thead><tbody>
+<tr class="highlight-row"><td><b>营收</b></td><td class="num">8,296.2万</td><td class="num">2,382.2万</td><td class="num">2,810.06万</td><td class="num">28.71%</td><td class="num" style="color:#059669;font-weight:600">33.87%</td><td class="num" style="color:#059669">+427.86万</td><td><span class="badge badge-green">✅ 超预期</span></td></tr>
+<tr><td><b>毛利</b></td><td class="num">396.5万</td><td class="num">125.0万</td><td class="num">111.75万</td><td class="num">31.53%</td><td class="num" style="color:#dc2626;font-weight:600">28.18%</td><td class="num" style="color:#dc2626">-13.25万</td><td><span class="badge badge-red">❌ 未达标</span></td></tr>
+<tr><td><b>净利</b></td><td class="num">65.4万</td><td class="num">15.8万</td><td class="num">4.80万</td><td class="num">24.16%</td><td class="num" style="color:#dc2626;font-weight:600">7.34%</td><td class="num" style="color:#dc2626">-11.00万</td><td><span class="badge badge-red">❌ 严重未达标</span></td></tr>
+<tr><td><b>新签大客户</b></td><td class="num">5个</td><td class="num">1个</td><td class="num">1个</td><td class="num">20.00%</td><td class="num" style="color:#dc2626;font-weight:600">20.00%</td><td class="num" style="color:#dc2626">-4个</td><td><span class="badge badge-red">❌ 严重滞后</span></td></tr>
+</tbody></table></div>
+
+<div class="section"><div class="section-title"><span class="dot"></span>月度目标vs实际对比</div>
+<table class="data-table"><thead><tr><th>月份</th><th>营收目标</th><th>营收实际</th><th>达成率</th><th>毛利目标</th><th>毛利实际</th><th>达成率</th><th>净利目标</th><th>净利实际</th></tr></thead><tbody>
+<tr><td>1月</td><td class="num">438.4</td><td class="num" style="color:#059669;font-weight:600">643.8</td><td class="num" style="color:#059669">146.9%</td><td class="num">19.5</td><td class="num" style="color:#059669">23.67</td><td class="num" style="color:#059669">121.4%</td><td class="num">13.4</td><td class="num" style="color:#059669">10.12</td></tr>
+<tr><td>2月</td><td class="num">417.2</td><td class="num" style="color:#059669;font-weight:600">620.3</td><td class="num" style="color:#059669">148.7%</td><td class="num">19.6</td><td class="num" style="color:#059669">30.90</td><td class="num" style="color:#059669">157.7%</td><td class="num">2.4</td><td class="num">2.00</td></tr>
+<tr><td>3月</td><td class="num">418.2</td><td class="num" style="color:#059669;font-weight:600">520.8</td><td class="num" style="color:#059669">124.5%</td><td class="num">18.9</td><td class="num" style="color:#dc2626">13.22</td><td class="num" style="color:#dc2626">70.0%</td><td class="num">-8.4</td><td class="num" style="color:#dc2626">-14.21</td></tr>
+<tr><td>4月</td><td class="num">527.5</td><td class="num" style="color:#059669;font-weight:600">579.4</td><td class="num" style="color:#059669">109.8%</td><td class="num">33.8</td><td class="num" style="color:#059669">27.90</td><td class="num" style="color:#059669">82.6%</td><td class="num">4.9</td><td class="num" style="color:#059669">13.02</td></tr>
+<tr class="highlight-row" style="background:#fef2f2"><td><b>5月⚠️</b></td><td class="num">580.9</td><td class="num" style="color:#dc2626;font-weight:600">445.5</td><td class="num" style="color:#dc2626">76.7%</td><td class="num">33.2</td><td class="num" style="color:#dc2626">16.06</td><td class="num" style="color:#dc2626">48.4%</td><td class="num">3.5</td><td class="num" style="color:#dc2626">-6.12</td></tr>
+</tbody></table>
+<div class="trend-note">
+  <b>📌 岚图汽车毛利异常说明：</b>岚图毛利从前期约11万/月下降至5万左右。原因：管理费结构为395元+560元两档，外包员工入职满6个月后仅收到395元服务费，费率腰斩。近几个月交付未形成循环（新入职人数不足以替换满6月老员工），导致整体毛利持续下滑。<b>难点也是机会：如能突破交付瓶颈，重新形成入职-满月循环，毛利有望回升。</b>
+</div>
+</div>
+
+<div class="section"><div class="section-title"><span class="dot"></span>2025-2026年同比总览</div>
+<table class="data-table"><thead><tr><th>月份</th><th>2026营收</th><th>2025营收</th><th>营收同比</th><th>2026毛利</th><th>2025毛利</th><th>毛利同比</th><th>2026净利</th><th>2025净利</th></tr></thead><tbody>
+<tr><td>1月</td><td class="num">643.81</td><td class="num">124.70</td><td class="num" style="color:#059669">+416%</td><td class="num">23.67</td><td class="num">-2.74</td><td class="num" style="color:#059669">扭亏</td><td class="num">10.12</td><td class="num">-10.63</td></tr>
+<tr><td>2月</td><td class="num">620.34</td><td class="num">242.34</td><td class="num" style="color:#059669">+156%</td><td class="num">30.90</td><td class="num">10.49</td><td class="num" style="color:#059669">+194%</td><td class="num">2.00</td><td class="num">-5.66</td></tr>
+<tr><td>3月</td><td class="num">520.84</td><td class="num">151.49</td><td class="num" style="color:#059669">+244%</td><td class="num">13.22</td><td class="num">2.13</td><td class="num" style="color:#059669">+521%</td><td class="num">-14.21</td><td class="num">-20.16</td></tr>
+<tr><td>4月</td><td class="num">579.36</td><td class="num">193.96</td><td class="num" style="color:#059669">+199%</td><td class="num">27.90</td><td class="num">13.68</td><td class="num" style="color:#059669">+104%</td><td class="num">13.02</td><td class="num">-4.02</td></tr>
+<tr class="highlight-row"><td>5月</td><td class="num">445.71</td><td class="num">168.88</td><td class="num" style="color:#059669">+164%</td><td class="num">16.06</td><td class="num">7.18</td><td class="num" style="color:#059669">+124%</td><td class="num">-6.12</td><td class="num">-11.27</td></tr>
+</tbody></table></div>
+</div>
+
+<!-- TAB 2: 趋势分析 -->
+<div id="tab-trend" class="tab-content" style="display:none;">
+<div class="section"><div class="section-title"><span class="dot"></span>核心经营趋势</div>
+<div class="chart-grid">
+<div class="chart-wrap"><h4>月度营收趋势 (2026 vs 2025 vs 目标)</h4><canvas id="c1"></canvas></div>
+<div class="chart-wrap"><h4>月度毛利趋势</h4><canvas id="c2"></canvas></div>
+<div class="chart-wrap"><h4>月度净利</h4><canvas id="c3"></canvas></div>
+<div class="chart-wrap"><h4>目标达成率 (%)</h4><canvas id="c4"></canvas></div>
+<div class="chart-wrap"><h4>全风险外包在岗人数</h4><canvas id="c5"></canvas></div>
+<div class="chart-wrap"><h4>转移外包在岗人数</h4><canvas id="c6"></canvas></div>
+</div></div>
+</div>
+
+<!-- TAB 3: 产品结构 -->
+<div id="tab-product" class="tab-content" style="display:none;">
+<div class="section"><div class="section-title"><span class="dot"></span>产品线毛利分布 (1-5月)</div>
+<div class="chart-grid">
+<div class="chart-wrap" style="height:380px"><h4>毛利构成 (环形图)</h4><canvas id="c7"></canvas></div>
+<div class="chart-wrap"><h4>月度产品毛利走势 (堆叠柱状图)</h4><canvas id="c8"></canvas></div>
+<div class="chart-wrap" style="height:380px"><h4>营收构成</h4><canvas id="c13"></canvas></div>
+<div class="chart-wrap"><h4>各产品毛利率对比</h4><canvas id="c14"></canvas></div>
+</div></div>
+
+<div class="section"><div class="section-title"><span class="dot"></span>产品线详细数据</div>
+<table class="data-table"><thead><tr><th>产品线</th><th>1-5月营收(万)</th><th>营收占比</th><th>1-5月毛利(万)</th><th>毛利占比</th><th>毛利率</th><th>特征</th></tr></thead><tbody>
+<tr><td><b>全风险人力外包</b></td><td class="num">2,000.23</td><td class="num">70.2%</td><td class="num">51.39</td><td class="num">45.1%</td><td class="num" style="color:#dc2626">2.57%</td><td>满6个月员工越来越多，交付不足未形成服务费循环，毛利率下降</td></tr>
+<tr class="highlight-row"><td><b>招聘(RPO+小猎)</b></td><td class="num">56.54</td><td class="num">2.0%</td><td class="num">53.07</td><td class="num">46.6%</td><td class="num" style="color:#059669;font-weight:600">93.86%</td><td>营收小但毛利贡献第一</td></tr>
+<tr><td><b>转移外包</b></td><td class="num">793.41</td><td class="num">27.8%</td><td class="num">9.42</td><td class="num">8.3%</td><td class="num" style="color:#dc2626">1.19%</td><td>5月毛利转负(-0.84万)，返税影响</td></tr>
+</tbody></table></div>
+
+<div class="section"><div class="section-title"><span class="dot"></span>5月全部客户毛利明细 (基准数据，按毛利降序)</div>
+<table class="data-table"><thead><tr><th>客户</th><th>产品</th><th>业务员</th><th>账单收入</th><th>业务毛利</th><th>毛利率</th><th>5月在岗</th></tr></thead><tbody>
+<tr><td>杭州析科网络科技有限公司</td><td>招聘</td><td>周卉娟</td><td class="num">68,000</td><td class="num" style="color:#059669;font-weight:600">63,689</td><td class="num" style="color:#059669">93.7%</td><td class="num" style="color:#9ca3af">—</td></tr>
+<tr class="highlight-row"><td>岚图汽车销售服务有限公司</td><td>全风险人力外包</td><td>周卉娟</td><td class="num">2,480,996</td><td class="num">55,317</td><td class="num">2.2%</td><td class="num" style="color:#d97706" title="全风险类文件4-5月数据缺失，3月在岗197人">⚠️缺数据</td></tr>
+<tr><td>智跃优创科技（苏州）有限公司</td><td>招聘</td><td>陆国安</td><td class="num">39,150</td><td class="num" style="color:#059669">36,668</td><td class="num" style="color:#059669">93.7%</td><td class="num" style="color:#9ca3af">—</td></tr>
+<tr><td>成都众服信息技术有限公司</td><td>招聘</td><td>周卉娟</td><td class="num">10,853</td><td class="num" style="color:#059669">10,165</td><td class="num" style="color:#059669">93.7%</td><td class="num" style="color:#9ca3af">—</td></tr>
+<tr><td>成都卡诺普机器人技术股份有限公司</td><td>转移外包</td><td>陆国安</td><td class="num">21,121</td><td class="num">3,564</td><td class="num">16.9%</td><td class="num" style="font-weight:600">4</td></tr>
+<tr><td>四川乡村基餐饮有限公司</td><td>全风险人力外包</td><td>陆国安</td><td class="num">34,515</td><td class="num">1,737</td><td class="num">5.0%</td><td class="num" style="font-weight:600">9</td></tr>
+<tr><td>宜宾仙林酒类营销有限责任公司</td><td>全风险人力外包</td><td>陆国安</td><td class="num">287,362</td><td class="num">1,598</td><td class="num">0.6%</td><td class="num" style="font-weight:600">17</td></tr>
+<tr><td>成都博洛睿拓文化传媒有限公司</td><td>转移外包</td><td>王杰</td><td class="num">93,521</td><td class="num">556</td><td class="num">0.6%</td><td class="num" style="color:#dc2626;font-weight:600">21</td></tr>
+<tr><td>北京新氧科技有限公司</td><td>全风险人力外包</td><td>陆国安</td><td class="num">4,960</td><td class="num">426</td><td class="num">8.6%</td><td class="num" style="color:#d97706">⚠️缺数据</td></tr>
+<tr><td>上海创米数联智能科技发展股份有限公司</td><td>转移外包</td><td>周卉娟</td><td class="num">92,984</td><td class="num">406</td><td class="num">0.4%</td><td class="num">1</td></tr>
+<tr><td>成都申威科技有限责任公司</td><td>转移外包</td><td>王杰</td><td class="num">7,703</td><td class="num">265</td><td class="num">3.4%</td><td class="num">2</td></tr>
+<tr><td>重庆康容德科技有限公司</td><td>转移外包</td><td>王杰</td><td class="num">16,038</td><td class="num">209</td><td class="num">1.3%</td><td class="num">2</td></tr>
+<tr><td>重庆漫初科技有限公司</td><td>转移外包</td><td>王杰</td><td class="num">16,466</td><td class="num">206</td><td class="num">1.2%</td><td class="num">2</td></tr>
+<tr><td>四川省农村经济综合信息中心</td><td>转移外包</td><td>王杰</td><td class="num">5,200</td><td class="num">162</td><td class="num">3.1%</td><td class="num" style="color:#9ca3af">—</td></tr>
+<tr><td>四川蒙顶山茶业有限公司</td><td>转移外包</td><td>王杰</td><td class="num">32,783</td><td class="num">132</td><td class="num">0.4%</td><td class="num">4</td></tr>
+<tr><td>四川力德空间设计有限公司</td><td>转移外包</td><td>王杰</td><td class="num">3,234</td><td class="num">95</td><td class="num">2.9%</td><td class="num">2</td></tr>
+<tr><td>四川新网银行股份有限公司</td><td>招聘</td><td>陆国安</td><td class="num">0</td><td class="num">15</td><td class="num">—</td><td class="num" style="color:#9ca3af">—</td></tr>
+<tr><td>上海金瑞壹丰技术有限公司</td><td>转移外包</td><td>王杰</td><td class="num">20</td><td class="num">0</td><td class="num">0%</td><td class="num">0</td></tr>
+<tr><td>四川宏昌达物业管理集团有限公司</td><td>全风险人力外包</td><td>胡林</td><td class="num">330</td><td class="num">0</td><td class="num">0%</td><td class="num">0</td></tr>
+<tr><td>金华市博淳网络科技有限公司</td><td>全风险人力外包</td><td>陆国安</td><td class="num">0</td><td class="num" style="color:#dc2626">-1</td><td class="num">—</td><td class="num" style="color:#9ca3af">—</td></tr>
+<tr><td>浙江海亮科技有限公司</td><td>转移外包</td><td>周卉娟</td><td class="num">48,275</td><td class="num" style="color:#dc2626">-106</td><td class="num" style="color:#dc2626">-0.2%</td><td class="num" style="color:#059669;font-weight:600">5</td></tr>
+<tr style="background:#fef2f2"><td><b>昆仑天工科技有限公司</b></td><td>全风险人力外包</td><td>周卉娟</td><td class="num">15,543</td><td class="num" style="color:#dc2626">-1,019</td><td class="num" style="color:#dc2626">-6.6%</td><td class="num" style="color:#9ca3af">—</td></tr>
+<tr style="background:#fef2f2"><td><b>达州韶华供应链管理有限公司</b></td><td>转移外包</td><td>胡林</td><td class="num">147,370</td><td class="num" style="color:#dc2626">-1,531</td><td class="num" style="color:#dc2626">-1.0%</td><td class="num" style="font-weight:600">35</td></tr>
+<tr style="background:#fef2f2"><td><b>四川雄略佳农食品有限公司</b></td><td>全风险人力外包</td><td>周卉娟</td><td class="num">735,983</td><td class="num" style="color:#dc2626">-1,966</td><td class="num" style="color:#dc2626">-0.3%</td><td class="num" style="font-weight:600;font-size:14px">60</td></tr>
+<tr style="background:#fef2f2"><td><b>大竹县吉兔供应链管理有限公司</b></td><td>转移外包</td><td>胡林</td><td class="num">257,816</td><td class="num" style="color:#dc2626">-2,716</td><td class="num" style="color:#dc2626">-1.1%</td><td class="num" style="font-weight:600;font-size:14px">66</td></tr>
+<tr style="background:#fef2f2"><td><b>杭州海亮优才教育科技有限公司</b></td><td>转移外包</td><td>周卉娟</td><td class="num">34,319</td><td class="num" style="color:#dc2626;font-weight:600">-9,628</td><td class="num" style="color:#dc2626">-28.1%</td><td class="num" style="color:#dc2626;font-weight:600">5</td></tr>
+</tbody></table></div>
+</div>
+
+<!-- TAB 4: 团队人效 -->
+<div id="tab-team" class="tab-content" style="display:none;">
+<div class="section"><div class="section-title"><span class="dot"></span>商务团队毛利贡献 (1-5月，按5月业务员归属)</div>
+<div class="chart-grid">
+<div class="chart-wrap"><h4>业务员月度毛利走势</h4><canvas id="c9"></canvas></div>
+<div class="chart-wrap" style="height:380px"><h4>毛利贡献占比</h4><canvas id="c10"></canvas></div>
+</div></div>
+
+<div class="section"><div class="section-title"><span class="dot"></span>商务团队月度毛利明细</div>
+<table class="data-table"><thead><tr><th>业务员</th><th>1月</th><th>2月</th><th>3月</th><th>4月</th><th>5月</th><th>合计</th><th>月均</th></tr></thead><tbody>
+<tr class="highlight-row"><td><b>周卉娟</b></td><td class="num" style="color:#059669">12.15</td><td class="num" style="color:#059669">33.87</td><td class="num">12.22</td><td class="num" style="color:#059669">26.80</td><td class="num">11.69</td><td class="num" style="font-weight:600">96.73</td><td class="num">19.35</td></tr>
+<tr><td><b>陆国安</b></td><td class="num" style="color:#059669">11.68</td><td class="num" style="color:#dc2626">-6.13</td><td class="num">0.57</td><td class="num">1.35</td><td class="num">4.40</td><td class="num">11.87</td><td class="num">2.37</td></tr>
+<tr><td><b>王杰(已转渠道)</b></td><td class="num" style="color:#dc2626">-0.89</td><td class="num">3.10</td><td class="num" style="color:#dc2626">-0.08</td><td class="num">0.11</td><td class="num">0.16</td><td class="num">2.40</td><td class="num">0.48</td></tr>
+<tr><td><b>胡林(已转渠道)</b></td><td class="num">0.35</td><td class="num">0.06</td><td class="num">0.52</td><td class="num" style="color:#dc2626">-0.36</td><td class="num" style="color:#dc2626">-0.42</td><td class="num">0.14</td><td class="num">0.03</td></tr>
+<tr><td><b>樊帅</b></td><td class="num">0.38</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0.38</td><td class="num">0.08</td></tr>
+</tbody></table></div>
+
+<div class="section"><div class="section-title"><span class="dot"></span>部门人效趋势</div>
+<table class="data-table"><thead><tr><th>月份</th><th>毛利(万)</th><th>部门总人数</th><th>人均毛利(万)</th><th>全风险外包</th><th>转移外包</th><th>招聘团队</th></tr></thead><tbody>
+<tr><td>1月</td><td class="num">23.67</td><td class="num">13</td><td class="num" style="color:#059669;font-weight:600">1.82</td><td class="num">11</td><td class="num">2</td><td class="num">8</td></tr>
+<tr><td>2月</td><td class="num">30.90</td><td class="num">12</td><td class="num" style="color:#059669;font-weight:600">2.58</td><td class="num">10</td><td class="num">2</td><td class="num">7</td></tr>
+<tr><td>3月</td><td class="num">13.22</td><td class="num">11</td><td class="num">1.20</td><td class="num">9</td><td class="num">2</td><td class="num">7</td></tr>
+<tr><td>4月</td><td class="num">27.90</td><td class="num">14</td><td class="num" style="color:#059669">1.99</td><td class="num">12</td><td class="num">2</td><td class="num">10</td></tr>
+<tr class="highlight-row" style="background:#fef2f2"><td><b>5月⚠️</b></td><td class="num">16.06</td><td class="num">15</td><td class="num" style="color:#dc2626;font-weight:600">1.07</td><td class="num">12</td><td class="num">2</td><td class="num">10</td></tr>
+</tbody></table></div>
+</div>
+
+<!-- TAB 5: 招聘运营 -->
+<div id="tab-recruit" class="tab-content" style="display:none;">
+<div class="section"><div class="section-title"><span class="dot"></span>招聘漏斗总览 (1-5月)</div>
+<div class="chart-grid">
+<div class="chart-wrap"><h4>月度招聘漏斗</h4><canvas id="c15"></canvas></div>
+<div class="chart-wrap"><h4>各阶段转化率</h4><canvas id="c16"></canvas></div>
+<div class="chart-wrap"><h4>入职 &amp; 结款金额</h4><canvas id="c17"></canvas></div>
+<div class="chart-wrap"><h4>人均结款 (2026 vs 2025)</h4><canvas id="c18"></canvas></div>
+</div></div>
+
+<div class="section"><div class="section-title"><span class="dot"></span>招聘运营数据</div>
+<table class="data-table"><thead><tr><th>指标</th><th>1月</th><th>2月</th><th>3月</th><th>4月</th><th>5月</th><th>合计</th></tr></thead><tbody>
+<tr><td>邀约</td><td class="num">487</td><td class="num">206</td><td class="num">587</td><td class="num">726</td><td class="num">521</td><td class="num" style="font-weight:600">2,527</td></tr>
+<tr><td>到场</td><td class="num">411</td><td class="num">166</td><td class="num">489</td><td class="num">611</td><td class="num">245</td><td class="num">1,922</td></tr>
+<tr><td>通过</td><td class="num">94</td><td class="num">11</td><td class="num">144</td><td class="num">108</td><td class="num">99</td><td class="num">456</td></tr>
+<tr><td>入职</td><td class="num">81</td><td class="num">14</td><td class="num">119</td><td class="num">53</td><td class="num">54</td><td class="num">321</td></tr>
+<tr><td>到场率</td><td class="num">84.4%</td><td class="num">80.6%</td><td class="num">83.3%</td><td class="num">84.2%</td><td class="num" style="color:#dc2626">47.0%</td><td class="num">76.1%</td></tr>
+<tr><td>邀约转化率</td><td class="num">16.6%</td><td class="num">6.8%</td><td class="num">20.3%</td><td class="num">7.3%</td><td class="num">10.4%</td><td class="num">12.7%</td></tr>
+<tr><td>实际结款(万)</td><td class="num">24.25</td><td class="num">3.60</td><td class="num">15.08</td><td class="num">12.34</td><td class="num">14.53</td><td class="num">69.80</td></tr>
+</tbody></table>
+<div class="trend-note"><b>📌 分析：</b>析科项目需求陡降（1-4月为招聘业务主力，5月总收入骤减）；岚图项目交付需突破当前瓶颈（人员进进出出留不下来，入职-流失恶性循环）。两个核心项目的交付稳定性是招聘业务下半年的关键变量。</div>
+</div>
+
+<div class="section"><div class="section-title"><span class="dot"></span>招聘顾问业绩 Top10</div>
+<table class="data-table"><thead><tr><th>排位</th><th>招聘顾问</th><th>入职时间</th><th>入职人数</th><th>预结款(元)</th><th>实际结款(元)</th><th>月均产出(元)</th></tr></thead><tbody>
+<tr class="highlight-row"><td>🥇</td><td><b>周梦铃</b></td><td>2024-10</td><td class="num">149</td><td class="num">373,840</td><td class="num" style="font-weight:600">287,540</td><td class="num" style="color:#059669">57,508</td></tr>
+<tr><td>🥈</td><td>徐柔</td><td>2025-10</td><td class="num">45</td><td class="num">146,050</td><td class="num">106,800</td><td class="num">21,360</td></tr>
+<tr><td>🥉</td><td>杜辉</td><td>2025-05</td><td class="num">50</td><td class="num">105,700</td><td class="num">106,100</td><td class="num">21,220</td></tr>
+<tr><td>4</td><td>何月</td><td>2026-04</td><td class="num">8</td><td class="num">18,000</td><td class="num">20,000</td><td class="num">10,000</td></tr>
+<tr><td>5</td><td>刘爽</td><td>2025-07</td><td class="num">19</td><td class="num">46,000</td><td class="num">38,200</td><td class="num">7,640</td></tr>
+<tr><td>6</td><td>邓金博</td><td>2025-04</td><td class="num">20</td><td class="num">45,200</td><td class="num">25,700</td><td class="num">6,425</td></tr>
+<tr><td>7</td><td>刘茂林</td><td>2025-09</td><td class="num">9</td><td class="num">21,300</td><td class="num">16,100</td><td class="num">3,220</td></tr>
+<tr><td>8</td><td>郭远骁</td><td>2026-04</td><td class="num">4</td><td class="num">9,000</td><td class="num">5,000</td><td class="num">2,500</td></tr>
+<tr><td>9</td><td>张红</td><td>2026-04</td><td class="num">2</td><td class="num">5,000</td><td class="num">2,500</td><td class="num">1,250</td></tr>
+<tr><td>10</td><td>彭瑶</td><td>2026-04</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+</tbody></table></div>
+</div>
+
+<!-- TAB 6: 成本分析 -->
+<div id="tab-cost" class="tab-content" style="display:none;">
+<div class="section"><div class="section-title"><span class="dot"></span>内部总成本构成 (1-5月)</div>
+<div class="chart-grid">
+<div class="chart-wrap" style="height:380px"><h4>成本结构 (环形图)</h4><canvas id="c19"></canvas></div>
+<div class="chart-wrap"><h4>月度成本趋势</h4><canvas id="c20"></canvas></div>
+</div></div>
+
+<div class="section"><div class="section-title"><span class="dot"></span>内部成本明细 (1-5月逐月)</div>
+<table class="data-table"><thead><tr><th>费用项目</th><th>1月</th><th>2月</th><th>3月</th><th>4月</th><th>5月</th><th>合计</th><th>占比</th></tr></thead><tbody>
+<tr><td>内部人工成本</td><td class="num">4.85</td><td class="num">20.36</td><td class="num">12.43</td><td class="num">14.33</td><td class="num">14.73</td><td class="num" style="font-weight:600">66.70</td><td class="num">62.4%</td></tr>
+<tr><td>租金、水电</td><td class="num">2.98</td><td class="num">3.32</td><td class="num">3.02</td><td class="num">2.07</td><td class="num">4.01</td><td class="num">15.40</td><td class="num">14.4%</td></tr>
+<tr class="highlight-row"><td>招聘/推广费</td><td class="num">0</td><td class="num">0</td><td class="num" style="color:#dc2626;font-weight:600">9.60</td><td class="num">0</td><td class="num">0</td><td class="num">9.60</td><td class="num">9.0%</td></tr>
+<tr><td>管理费用</td><td class="num">3.55</td><td class="num">4.64</td><td class="num">1.98</td><td class="num" style="color:#059669">-1.89</td><td class="num">2.90</td><td class="num">11.18</td><td class="num">10.5%</td></tr>
+<tr><td>其他办公费</td><td class="num">2.17</td><td class="num">0.59</td><td class="num">0.39</td><td class="num">0.38</td><td class="num">0.54</td><td class="num">4.07</td><td class="num">3.8%</td></tr>
+<tr style="font-weight:600"><td>合计</td><td class="num">13.55</td><td class="num">28.90</td><td class="num">27.43</td><td class="num">14.88</td><td class="num">22.17</td><td class="num">106.95</td><td class="num">100%</td></tr>
+</tbody></table>
+<div class="trend-note"><b>📌 分析：5月成本22.17万较4月14.88万增长49%，原因：</b>4月有管理费返还（-1.89万）且物业费遗漏未计入；5月正常计算管理费（2.90万）且一次性计入2个月物业费，导致租金水电从2.07万跳升至4.01万。扣除该一次性因素后，5月正常运营成本约20万。</div>
+</div>
+
+<div class="section"><div class="section-title"><span class="dot"></span>内部人工成本明细 (1-5月)</div>
+<table class="data-table"><thead><tr><th>费用项目</th><th>1月</th><th>2月</th><th>3月</th><th>4月</th><th>5月</th><th>合计</th></tr></thead><tbody>
+<tr><td>薪资</td><td class="num">0.92</td><td class="num">17.03</td><td class="num">9.75</td><td class="num">11.33</td><td class="num">11.36</td><td class="num">50.40</td></tr>
+<tr><td>社保</td><td class="num">3.33</td><td class="num">2.46</td><td class="num">2.29</td><td class="num">2.56</td><td class="num">2.93</td><td class="num">13.57</td></tr>
+<tr><td>公积金</td><td class="num">0.43</td><td class="num">0.41</td><td class="num">0.39</td><td class="num">0.43</td><td class="num">0.43</td><td class="num">2.10</td></tr>
+<tr><td>福利费</td><td class="num">0.17</td><td class="num">0.46</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0.63</td></tr>
+<tr style="font-weight:600"><td>合计</td><td class="num">4.85</td><td class="num">20.36</td><td class="num">12.43</td><td class="num">14.33</td><td class="num">14.73</td><td class="num">66.70</td></tr>
+</tbody></table></div>
+</div>
+
+<!-- TAB 7: 客户开发 -->
+<div id="tab-customer" class="tab-content" style="display:none;">
+
+<!-- 新大客户开发及签单 (原"月度开发时序" → 重命名 + 置上) -->
+<div class="section"><div class="section-title"><span class="dot"></span>新大客户开发及签单</div>
+<table class="data-table"><thead><tr><th>月份</th><th>新签客户</th><th>新签大客户</th><th>大客户有效商机</th><th>关键进展</th></tr></thead><tbody>
+<tr><td>1月</td><td>2家</td><td>0</td><td>—</td><td>—</td></tr>
+<tr><td>2月</td><td>2家</td><td>0</td><td>—</td><td>—</td></tr>
+<tr><td>3月</td><td>4家</td><td>0</td><td>—</td><td>—</td></tr>
+<tr class="highlight-row"><td>4月</td><td>2家</td><td>1家</td><td>2家</td><td>签约天工AI</td></tr>
+<tr><td>5月</td><td>0家</td><td>0</td><td>3家</td><td>签单挂零，菜鸟BPO进入跟进</td></tr>
+<tr style="font-weight:600"><td>合计</td><td>10家</td><td>1个</td><td>—</td><td>年度目标5个，完成率20%</td></tr>
+</tbody></table></div>
+
+<!-- 新大客户在跟商机 (原"Pipeline" → 重命名 + 置下) -->
+<div class="section"><div class="section-title"><span class="dot"></span>新大客户在跟商机</div>
+<table class="data-table"><thead><tr><th>阶段</th><th>客户品牌</th><th>合作产品</th><th>规模(人)</th><th>当前状态</th><th>预计月毛利</th></tr></thead><tbody>
+<tr style="background:#ecfdf5"><td><span class="badge badge-green">✅ 签约</span></td><td><b>昆仑万维-天工AI</b></td><td>全风险人力外包</td><td>10 (规划600)</td><td>已签，仅2人在职，需深度运营</td><td>0.12万</td></tr>
+<tr style="background:#fef3c7"><td><span class="badge badge-yellow">🔥 重点</span></td><td><b>隆基</b></td><td>人力外包+招聘</td><td>500</td><td>8成机会，合同已拿到，待述标报价</td><td>5-10万/月</td></tr>
+<tr style="background:#fef3c7"><td><span class="badge badge-yellow">🔥 重点</span></td><td><b>燚燊(新疆)新能源</b></td><td>转移全风险外包</td><td>200-400</td><td>生产+运输全外包，带劳务派遣资质</td><td>10万/月</td></tr>
+<tr><td><span class="badge badge-gray">⚠️ 策略</span></td><td><b>菜鸟BPO</b></td><td>人力外包+招聘</td><td>50-100</td><td>述标完成，待招标，价低者得</td><td>可能不赚钱</td></tr>
+<tr style="background:#eff6ff"><td><span class="badge badge-blue">📌 新商机</span></td><td><b>新网银行</b></td><td>人力外包+招聘</td><td>100-300</td><td>已对接采购，拟拜访合作</td><td>待定</td></tr>
+</tbody></table>
+<div class="pipeline-note">
+  <b>📌 说明：</b>隆基、燚燊、菜鸟BPO、新网银行均已进入深度跟进阶段（5-6月新大客户有效商机）。其中隆基和燚燊为当前转化概率最高的重点机会，菜鸟为策略性保底项目，新网银行为金融行业横向拓展的突破口。
+</div>
+</div>
+
+<div class="section"><div class="section-title"><span class="dot"></span>重点大客户机会分析</div>
+<div class="analysis-grid">
+<div class="analysis-card success"><h4>🔥 隆基 — 最高转化概率</h4><ul><li>合同已拿到，8成把握</li><li>500人规模，对应月毛利5-10万</li><li>6月必须完成述标报价，争取落单</li><li>竞争压力：需了解竞争对手报价策略</li><li><b>测算：若签约，下半年可贡献30-60万毛利</b></li></ul></div>
+<div class="analysis-card success"><h4>🔥 燚燊新能源 — 最大单体机会</h4><ul><li>200-400人全风险外包+新疆劳务派遣</li><li>预计月毛利10万，年贡献120万</li><li>需评估：异地运营合规性/社保风险</li><li>如能拿下，单个客户覆盖年度目标30%</li><li><b>需优先推进合同和落地评估</b></li></ul></div>
+<div class="analysis-card warning"><h4>⚠️ 天工AI — 最大交付风险</h4><ul><li>已签约但仅2人在岗(规划600)</li><li>5月毛利-1,019元，已出现亏损</li><li>需追问：客户需求是否真实？招聘匹配是否到位？</li><li>若长期无法起量，存在客户流失风险</li></ul></div>
+<div class="analysis-card"><h4>📌 新网银行 — 金融行业突破口</h4><ul><li>100-300人规模，银行客户单价高</li><li>如能签约，打开金融行业新赛道</li><li>需尽快安排实地拜访</li><li>关注：银行供应商准入门槛、合规要求</li></ul></div>
+</div></div>
+</div>
+
+<!-- TAB 外包运营 -->
+<div id="tab-outsource" class="tab-content" style="display:none;">
+<div class="data-check">⚠️ <b>数据来源说明：</b>在岗/发薪人数统一视为"在岗人数"。全风险类文件覆盖1-3月（部分项目4-5月缺失），转移类文件覆盖3-5月。1-2月转移项目数据暂缺。岚图4-5月数据缺失（全风险类文件未覆盖该时段），实际在岗约200人。</div>
+
+<div class="kpi-row">
+<div class="kpi-card r"><div class="kpi-label">外包合计在岗</div><div class="kpi-value">233<span style="font-size:16px;font-weight:400">人</span></div><div class="kpi-sub bad">环比4月-20%</div></div>
+<div class="kpi-card g"><div class="kpi-label">全风险在岗</div><div class="kpi-value">86<span style="font-size:16px;font-weight:400">人</span></div><div class="kpi-sub good">环比4月+19%</div></div>
+<div class="kpi-card o"><div class="kpi-label">转移在岗</div><div class="kpi-value">147<span style="font-size:16px;font-weight:400">人</span></div><div class="kpi-sub bad">环比4月-33%</div></div>
+<div class="kpi-card p"><div class="kpi-label">最大项目</div><div class="kpi-value">66<span style="font-size:16px;font-weight:400">人</span></div><div class="kpi-sub good">大竹吉兔（+32%）</div></div>
+<div class="kpi-card rd"><div class="kpi-label">月度峰值</div><div class="kpi-value">426<span style="font-size:16px;font-weight:400">人</span></div><div class="kpi-sub warn">3月峰值（后持续下滑）</div></div>
+</div>
+
+<!-- 总览：按产品维度 -->
+<div class="section"><div class="section-title"><span class="dot"></span>产品维度总览：1-5月外包在岗人数趋势</div>
+<div class="chart-grid">
+<div class="chart-wrap"><h4>全风险 vs 转移外包在岗人数（含环比）</h4><canvas id="c21"></canvas></div>
+<div class="chart-wrap"><h4>外包合计人数趋势</h4><canvas id="c22"></canvas></div>
+</div>
+<div class="trend-note" style="margin-top:12px"><b>📌 数据说明：</b>①1-2月仅全风险类有数据（转移类文件未覆盖该时段），3月起为两份文件合并数据；②4月数据含蓝图标缺失（岚图4-5月数据未在文件中体现），实际在岗人数应高于图表所示；③5月全风险86人（含雄略佳农60+宜宾仙林17+乡村基9），转移147人（含大竹吉兔66+韶华35+博洛睿拓21）。</div>
+</div>
+
+<!-- 产品汇总表 -->
+<div class="section"><div class="section-title"><span class="dot"></span>产品维度汇总表</div>
+<table class="data-table"><thead><tr><th>产品</th><th>1月在岗</th><th>2月在岗</th><th>3月在岗</th><th>4月在岗</th><th>5月在岗</th><th>月均</th><th>4→5月环比</th><th>趋势判断</th></tr></thead><tbody>
+<tr><td><b>全风险人力外包</b></td><td class="num">291</td><td class="num">261</td><td class="num">281</td><td class="num">72*</td><td class="num">86*</td><td class="num">198</td><td class="num" style="color:#059669">+19%</td><td>⚠️ 数据不完整（岚图缺失），实际应约300人</td></tr>
+<tr><td><b>转移外包</b></td><td class="num" style="color:#9ca3af">—</td><td class="num" style="color:#9ca3af">—</td><td class="num">145</td><td class="num">219</td><td class="num">147</td><td class="num">170</td><td class="num" style="color:#dc2626">-33%</td><td>🔴 4月冲高后回落（海亮优才94→5人）</td></tr>
+<tr style="font-weight:600;background:#f0f7ff"><td>外包合计</td><td class="num">291</td><td class="num">261</td><td class="num">426</td><td class="num">291</td><td class="num">233</td><td class="num">300</td><td class="num" style="color:#dc2626">-20%</td><td>🔴 3月峰值后持续下滑</td></tr>
+</tbody></table>
+<div class="trend-note">* 全风险4-5月数据仅含雄略佳农/宜宾仙林/乡村基三个项目，岚图（约200人）因文件数据缺失未计入</div>
+</div>
+
+<!-- 明细：按项目 -->
+<div class="section"><div class="section-title"><span class="dot"></span>项目维度明细：在岗人数月度变化（含环比）</div>
+
+<div class="section-title" style="font-size:14px;border-bottom:1px solid var(--border);margin-top:20px"><span class="dot" style="background:#1a56db"></span>全风险人力外包项目</div>
+<table class="data-table"><thead><tr><th>客户</th><th>1月</th><th>2月</th><th>3月</th><th>4月</th><th>5月</th><th>月均</th><th>4→5环比</th><th>3→5变化</th><th>数据来源</th></tr></thead><tbody>
+<tr class="highlight-row"><td><b>四川雄略佳农</b></td><td class="num" style="color:#9ca3af">—</td><td class="num" style="color:#9ca3af">—</td><td class="num">54</td><td class="num">55</td><td class="num" style="font-weight:600;font-size:14px">60</td><td class="num">56</td><td class="num" style="color:#059669">+9%</td><td class="num" style="color:#059669">+11%</td><td>转移类</td></tr>
+<tr><td><b>岚图汽车</b></td><td class="num">265</td><td class="num">237</td><td class="num">197</td><td class="num" style="color:#d97706">⚠️</td><td class="num" style="color:#d97706">⚠️</td><td class="num">233</td><td class="num">—</td><td class="num" style="color:#d97706">缺数据</td><td>全风险类</td></tr>
+<tr><td><b>宜宾仙林酒业</b></td><td class="num" style="color:#9ca3af">—</td><td class="num" style="color:#9ca3af">—</td><td class="num">18</td><td class="num">17</td><td class="num">17</td><td class="num">17</td><td class="num">0%</td><td class="num" style="color:#9ca3af">-6%</td><td>转移类</td></tr>
+<tr><td><b>四川乡村基</b></td><td class="num">25</td><td class="num">23</td><td class="num">10</td><td class="num" style="color:#9ca3af">—</td><td class="num">9</td><td class="num">17</td><td class="num">—</td><td class="num" style="color:#9ca3af">-10%</td><td>全风险类</td></tr>
+<tr><td><b>北京新氧</b></td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num" style="color:#9ca3af">—</td><td class="num" style="color:#9ca3af">—</td><td class="num">1</td><td class="num">—</td><td class="num">—</td><td>全风险类</td></tr>
+<tr><td><b>四川宏昌达</b></td><td class="num" style="color:#9ca3af">—</td><td class="num" style="color:#9ca3af">—</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">—</td><td class="num">—</td><td class="num">已清退</td><td>转移类</td></tr>
+<tr style="background:#fff7ed"><td><b>昆仑天工AI</b></td><td class="num" colspan="5" style="color:#d97706">⚠️ 两个文件均无该客户在岗数据（已签约但交付严重不足，仅2人在职）</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>—</td></tr>
+</tbody></table>
+
+<div class="section-title" style="font-size:14px;border-bottom:1px solid var(--border);margin-top:24px"><span class="dot" style="background:#7c3aed"></span>转移外包项目</div>
+<table class="data-table"><thead><tr><th>客户</th><th>1月</th><th>2月</th><th>3月</th><th>4月</th><th>5月</th><th>月均</th><th>4→5环比</th><th>3→5变化</th><th>数据来源</th></tr></thead><tbody>
+<tr class="highlight-row"><td><b>大竹吉兔</b></td><td class="num" style="color:#9ca3af">—</td><td class="num" style="color:#9ca3af">—</td><td class="num">0</td><td class="num">50</td><td class="num" style="font-weight:600;font-size:14px">66</td><td class="num">58</td><td class="num" style="color:#059669">+32%</td><td class="num" style="color:#059669">🚀新项目</td><td>转移类</td></tr>
+<tr><td><b>达州韶华</b></td><td class="num" style="color:#9ca3af">—</td><td class="num" style="color:#9ca3af">—</td><td class="num">36</td><td class="num">26</td><td class="num" style="font-weight:600">35</td><td class="num">32</td><td class="num" style="color:#059669">+35%</td><td class="num" style="color:#9ca3af">-3%</td><td>转移类</td></tr>
+<tr><td><b>成都博洛睿拓</b></td><td class="num" style="color:#9ca3af">—</td><td class="num" style="color:#9ca3af">—</td><td class="num">51</td><td class="num">29</td><td class="num" style="color:#dc2626">21</td><td class="num">34</td><td class="num" style="color:#dc2626">-28%</td><td class="num" style="color:#dc2626">-59%</td><td>转移类</td></tr>
+<tr style="background:#fef2f2"><td><b>杭州海亮优才</b></td><td class="num" style="color:#9ca3af">—</td><td class="num" style="color:#9ca3af">—</td><td class="num">38</td><td class="num">94</td><td class="num" style="color:#dc2626;font-weight:600">5</td><td class="num">46</td><td class="num" style="color:#dc2626">-95%</td><td class="num" style="color:#dc2626">-87%</td><td>转移类</td></tr>
+<tr><td><b>成都卡诺普</b></td><td class="num" style="color:#9ca3af">—</td><td class="num" style="color:#9ca3af">—</td><td class="num">6</td><td class="num">5</td><td class="num">4</td><td class="num">5</td><td class="num" style="color:#dc2626">-20%</td><td class="num" style="color:#dc2626">-33%</td><td>转移类</td></tr>
+<tr><td><b>四川蒙顶山茶</b></td><td class="num" style="color:#9ca3af">—</td><td class="num" style="color:#9ca3af">—</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">0%</td><td class="num">0%</td><td>转移类</td></tr>
+<tr><td><b>浙江海亮科技</b></td><td class="num" style="color:#9ca3af">—</td><td class="num" style="color:#9ca3af">—</td><td class="num">1</td><td class="num">2</td><td class="num" style="color:#059669">5</td><td class="num">3</td><td class="num" style="color:#059669">+150%</td><td class="num" style="color:#059669">+400%</td><td>转移类</td></tr>
+<tr><td><b>四川力德空间</b></td><td class="num" style="color:#9ca3af">—</td><td class="num" style="color:#9ca3af">—</td><td class="num">2</td><td class="num">4</td><td class="num">2</td><td class="num">3</td><td class="num" style="color:#dc2626">-50%</td><td class="num">0%</td><td>转移类</td></tr>
+<tr><td><b>申威/康容德/漫初</b></td><td class="num" style="color:#9ca3af">—</td><td class="num" style="color:#9ca3af">—</td><td class="num">6</td><td class="num">6</td><td class="num">6</td><td class="num">6</td><td class="num">0%</td><td class="num">0%</td><td>转移类</td></tr>
+<tr><td><b>创米数联</b></td><td class="num" style="color:#9ca3af">—</td><td class="num" style="color:#9ca3af">—</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0%</td><td class="num">0%</td><td>转移类</td></tr>
+<tr><td><b>金瑞壹丰</b></td><td class="num" style="color:#9ca3af">—</td><td class="num" style="color:#9ca3af">—</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">—</td><td class="num">—</td><td class="num">已清退</td><td>转移类</td></tr>
+</tbody></table>
+
+<div class="trend-note" style="margin-top:12px"><b>📌 关键发现：</b>①大竹吉兔为4月新进项目，5月快速上量至66人（+32%），是当前增长最快项目；②杭州海亮优才4月冲至94人后5月骤降至5人（-95%），是外包人数从4月291人降至5月233人的最大拖累因素；③博洛睿拓持续萎缩（51→29→21），损失30人在岗，需评估客户稳定性；④达州韶华4月回落后5月反弹至35人（+35%），整体呈V形恢复。</div>
+</div>
+</div>
+
+<!-- TAB 8: 总结展望 -->
+<div id="tab-summary" class="tab-content" style="display:none;">
+
+<!-- 方案B: 三个差 vs 三个好 左右VS对比 -->
+<div class="section"><div class="section-title"><span class="dot"></span>业绩对比：三个差 VS 三个好</div>
+<div class="vs-grid">
+  <!-- 左侧：三个差 -->
+  <div style="min-width:0">
+    <h4 style="color:#dc2626;font-size:15px;margin-bottom:16px;font-weight:700">👎 三个差</h4>
+    <div class="analysis-card bad" style="margin-bottom:12px">
+      <h4>盈利质量承压，盈利动能有待加强</h4>
+      <p>营收结构上，目前以转移外包业务为主要支撑，该模式利润空间有限，在返税政策影响下整体呈负向表现，全风险外包尚未形成良性循环。</p>
+    </div>
+    <div class="analysis-card bad">
+      <h4>5月业绩隐患凸显</h4>
+      <p>主要体现在三个方面：新大客户开发尚需突破；招聘端对需求项目的稳定交付能力存在提升空间；人员进出流动带来的隐性成本值得关注。</p>
+    </div>
+  </div>
+
+  <!-- 中间分隔 -->
+  <div class="vs-divider">VS</div>
+
+  <!-- 右侧：三个好 -->
+  <div style="min-width:0">
+    <h4 style="color:#059669;font-size:15px;margin-bottom:16px;font-weight:700">👍 三个好</h4>
+    <div class="analysis-card good" style="margin-bottom:12px">
+      <h4>营收大盘跑赢目标</h4>
+      <div class="card-item"><span class="n green">1</span>1-5月营收2,810万，超目标428万（+15.2%）</div>
+      <div class="card-item"><span class="n green">2</span>同比2025年增长164%-521%，体量等于2025全年</div>
+      <div class="card-item"><span class="n green">3</span>即使5月下滑，累计仍保持33.87%进度</div>
+    </div>
+    <div class="analysis-card good" style="margin-bottom:12px">
+      <h4>招聘业务盈利模型健康</h4>
+      <div class="card-item"><span class="n green">1</span>毛利率93.86%，贡献46.6%毛利（53.07万）但仅占2%营收</div>
+      <div class="card-item"><span class="n green">2</span>周梦铃月均产出5.75万，人均结款同比增长78.7%</div>
+      <div class="card-item"><span class="n green">3</span>招聘团队是利润引擎，规模化即可改善整体盈利</div>
+    </div>
+    <div class="analysis-card good">
+      <h4>大客户Pipeline质量提升</h4>
+      <div class="card-item"><span class="n green">1</span>在跟3家重点：隆基（500人/8成把握）、燚燊（200-400人/10万月毛利）、新网银行</div>
+      <div class="card-item"><span class="n green">2</span>菜鸟BPO完成述标</div>
+      <div class="card-item"><span class="n green">3</span>隆基和燚燊任何一家落单，可直接扭转毛利缺口</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="section"><div class="section-title"><span class="dot"></span>6月工作重点</div>
+<table class="data-table"><thead><tr><th>#</th><th>优先级</th><th>行动项</th><th>责任人</th><th>目标</th><th>预期效果</th></tr></thead><tbody>
+<tr class="highlight-row"><td>1</td><td><span class="badge badge-red">P0</span></td><td>6月签下至少1家新大客户(隆基/燚燊)</td><td>陆国安、周卉娟</td><td>6月破零签单</td><td>下半年新增30-120万毛利</td></tr>
+<tr class="highlight-row"><td>2</td><td><span class="badge badge-red">P0</span></td><td>岚图项目交付达标 + 招聘效能提升</td><td>樊帅</td><td>入职达标，通过6-7月考察</td><td>保住存量客户</td></tr>
+<tr><td>3</td><td><span class="badge badge-yellow">P1</span></td><td>人效从1.72万提升到2万+</td><td>陆国安</td><td>淘汰低效人员，优化结构</td><td>同等人员创造更多毛利</td></tr>
+<tr><td>4</td><td><span class="badge badge-yellow">P1</span></td><td>成本控制</td><td>全员</td><td>人工控制在16万以下，整体控制在20万上下</td><td>直接提升净利</td></tr>
+<tr><td>5</td><td><span class="badge badge-blue">P2</span></td><td>招聘团队梯队管理</td><td>樊帅、陆国安</td><td>梦玲储备管理管综合小组 + 樊帅聚焦岚图项目改善 + 引入新项目</td><td>改善整体盈利结构</td></tr>
+</tbody></table></div>
+
+<div class="section"><div class="section-title"><span class="dot"></span>当前主要风险</div>
+<div class="analysis-grid" style="display:block">
+<p style="font-size:14px;line-height:2;color:var(--text);margin-bottom:16px">岚图7月合同续签依赖6-7月交付量的提升来稳固现有合作地位。</p>
+<p style="font-size:14px;line-height:2;color:var(--text)">6-7月需确保至少引入一家有效新大客户并启动交付，以弥补下半年业绩缺口。</p>
+</div></div>
+</div>
+</div>
+
+<script>
+const BLUE='#1a56db',GRN='#059669',RED='#dc2626',ORG='#d97706',PRP='#7c3aed',CLR=['#1a56db','#059669','#d97706','#dc2626','#7c3aed','#0891b2','#9333ea'];
+const M=['1月','2月','3月','4月','5月'];
+let charts={};
+function destroyCharts(ids){ids.forEach(id=>{if(charts[id]){charts[id].destroy();delete charts[id]}})}
+function switchTab(n){
+  document.querySelectorAll('.tab-content').forEach(e=>e.style.display='none');
+  document.getElementById('tab-'+n).style.display='block';
+  document.querySelectorAll('.nav-tabs button').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  // 图表按需懒加载，切换到tab时才渲染（防止隐藏canvas尺寸为0导致无限拉伸）
+  if(n==='trend')setTimeout(renderTrend,100);
+  if(n==='product')setTimeout(renderProduct,100);
+  if(n==='team')setTimeout(renderTeam,100);
+  if(n==='recruit')setTimeout(renderRecruit,100);
+  if(n==='cost')setTimeout(renderCost,100);
+  if(n==='outsource')setTimeout(renderOutsource,100);
+  // 所有图表重绘以适配新容器尺寸
+  Object.keys(charts).forEach(k=>{
+    if(charts[k]&&charts[k].canvas&&charts[k].canvas.parentElement){
+      // Check if parent is visible
+      const tabEl=charts[k].canvas.closest('.tab-content');
+      if(tabEl&&tabEl.style.display!=='none'){
+        charts[k].resize();
+      }
+    }
+  });
+}
+const COP={responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{position:'top',labels:{usePointStyle:true,padding:15,font:{size:11}}}}};
+
+function renderTrend(){if(window._t)return;window._t=true;
+  charts.c1=new Chart(c1,{type:'line',data:{labels:M,datasets:[
+    {label:'2026营收(万)',data:[643.8,620.3,520.8,579.4,445.7],borderColor:BLUE,backgroundColor:BLUE+'20',tension:.3,fill:true},
+    {label:'2025营收(万)',data:[124.7,242.3,151.5,194.0,168.9],borderColor:'#9ca3af',backgroundColor:'#9ca3af20',tension:.3,fill:true,borderDash:[5,5]},
+    {label:'目标(万)',data:[438.4,417.2,418.2,527.5,580.9],borderColor:ORG,borderDash:[5,5],tension:.3,fill:false}
+  ]},options:{...COP,scales:{y:{ticks:{callback:v=>v+'万'}}}}});
+  charts.c2=new Chart(c2,{type:'line',data:{labels:M,datasets:[
+    {label:'2026毛利(万)',data:[23.67,30.90,13.22,27.90,16.06],borderColor:GRN,backgroundColor:GRN+'20',tension:.3,fill:true},
+    {label:'2025毛利(万)',data:[-2.74,10.49,2.13,13.68,7.18],borderColor:'#9ca3af',backgroundColor:'#9ca3af20',tension:.3,fill:true,borderDash:[5,5]},
+    {label:'毛利目标(万)',data:[19.5,19.6,18.9,33.8,33.2],borderColor:ORG,borderDash:[5,5],tension:.3,fill:false}
+  ]},options:{...COP,scales:{y:{ticks:{callback:v=>v+'万'}}}}});
+  charts.c3=new Chart(c3,{type:'bar',data:{labels:M,datasets:[
+    {label:'净利(万)',data:[10.12,2.00,-14.21,13.02,-6.12],backgroundColor:[GRN,GRN,RED,GRN,RED],borderRadius:6}
+  ]},options:{...COP,scales:{y:{ticks:{callback:v=>v+'万'}}}}});
+  charts.c4=new Chart(c4,{type:'bar',data:{labels:M,datasets:[
+    {label:'营收达成率',data:[146.9,148.7,124.5,109.8,76.7],backgroundColor:CLR.map(c=>c+'CC'),borderRadius:6},
+    {label:'毛利达成率',data:[121.4,157.7,70.0,82.6,48.4],backgroundColor:CLR.map(c=>c+'66'),borderRadius:6}
+  ]},options:{...COP,plugins:{...COP.plugins,tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'%'}}},scales:{y:{ticks:{callback:v=>v+'%'},min:0}}}});
+  charts.c5=new Chart(c5,{type:'line',data:{labels:M,datasets:[
+    {label:'2026全风险外包',data:[236,208,186,209,212],borderColor:BLUE,backgroundColor:BLUE+'20',tension:.3,fill:true},
+    {label:'2025全风险外包',data:[0.1,0.1,0.1,0.1,0.1],borderColor:'#9ca3af',borderDash:[5,5],tension:.3}
+  ]},options:{...COP,scales:{y:{beginAtZero:true,ticks:{callback:v=>v+'人'}}}}});
+  charts.c6=new Chart(c6,{type:'line',data:{labels:M,datasets:[
+    {label:'2026转移外包',data:[459,458,450,497,557],borderColor:PRP,backgroundColor:PRP+'20',tension:.3,fill:true},
+    {label:'2025转移外包',data:[295,256,300,313,330],borderColor:'#9ca3af',borderDash:[5,5],tension:.3}
+  ]},options:{...COP,scales:{y:{beginAtZero:true,ticks:{callback:v=>v+'人'}}}}});
+}
+function renderProduct(){if(window._p)return;window._p=true;
+  charts.c7=new Chart(c7,{type:'doughnut',data:{labels:['招聘(RPO+小猎)','全风险人力外包','转移外包'],datasets:[{data:[53.07,51.39,9.42],backgroundColor:[GRN+'CC',BLUE+'CC',ORG+'CC'],borderColor:'#fff',borderWidth:2}]},options:{...COP,cutout:'55%',plugins:{...COP.plugins,legend:{position:'right',labels:{usePointStyle:true,padding:12,font:{size:11}}}}}});
+  charts.c8=new Chart(c8,{type:'bar',data:{labels:M,datasets:[
+    {label:'招聘毛利(万)',data:[7.40,20.14,0.56,13.69,11.29],backgroundColor:GRN+'CC',borderRadius:4},
+    {label:'全风险外包毛利(万)',data:[15.54,6.62,11.74,11.88,5.61],backgroundColor:BLUE+'CC',borderRadius:4},
+    {label:'转移外包毛利(万)',data:[0.73,5.04,0.93,3.57,-0.84],backgroundColor:ORG+'CC',borderRadius:4}
+  ]},options:{...COP,scales:{x:{stacked:true},y:{stacked:true,ticks:{callback:v=>v+'万'}}}}});
+  charts.c13=new Chart(c13,{type:'doughnut',data:{labels:['全风险人力外包','转移外包','招聘'],datasets:[{data:[2000.23,793.41,56.54],backgroundColor:[BLUE+'CC',ORG+'CC',GRN+'CC'],borderColor:'#fff',borderWidth:2}]},options:{...COP,cutout:'55%',plugins:{...COP.plugins,legend:{position:'right',labels:{usePointStyle:true,padding:12,font:{size:11}}},tooltip:{callbacks:{label:c=>c.label+': '+c.parsed+'万'}}}}});
+  charts.c14=new Chart(c14,{type:'bar',data:{labels:['招聘','全风险人力外包','转移外包'],datasets:[{label:'毛利率(%)',data:[93.86,2.57,1.19],backgroundColor:[GRN,RED,RED],borderRadius:6}]},options:{...COP,scales:{y:{ticks:{callback:v=>v+'%'}}}}});
+}
+function renderTeam(){if(window._tm)return;window._tm=true;
+  charts.c9=new Chart(c9,{type:'line',data:{labels:M,datasets:[
+    {label:'周卉娟',data:[12.15,33.87,12.22,26.80,11.69],borderColor:BLUE,tension:.3},
+    {label:'陆国安',data:[11.68,-6.13,0.57,1.35,4.40],borderColor:GRN,tension:.3},
+    {label:'王杰(渠道)',data:[-0.89,3.10,-0.08,0.11,0.16],borderColor:ORG,tension:.3},
+    {label:'胡林(渠道)',data:[0.35,0.06,0.52,-0.36,-0.42],borderColor:RED,tension:.3}
+  ]},options:{...COP,scales:{y:{ticks:{callback:v=>v+'万'}}}}});
+  charts.c10=new Chart(c10,{type:'doughnut',data:{labels:['周卉娟','陆国安','王杰','胡林','樊帅'],datasets:[{data:[96.73,11.87,2.40,0.14,0.38],backgroundColor:CLR}]},options:{...COP,cutout:'55%',plugins:{...COP.plugins,legend:{position:'right',labels:{usePointStyle:true,padding:12,font:{size:11}}},tooltip:{callbacks:{label:c=>c.label+': '+c.parsed+'万'}}}}});
+}
+function renderRecruit(){if(window._r)return;window._r=true;
+  charts.c15=new Chart(c15,{type:'bar',data:{labels:M,datasets:[
+    {label:'邀约',data:[487,206,587,726,521],backgroundColor:CLR[0]+'99',borderRadius:4},
+    {label:'到场',data:[411,166,489,611,245],backgroundColor:CLR[1]+'99',borderRadius:4},
+    {label:'通过',data:[94,11,144,108,99],backgroundColor:CLR[2]+'99',borderRadius:4},
+    {label:'入职',data:[81,14,119,53,54],backgroundColor:GRN+'99',borderRadius:4}
+  ]},options:{...COP,scales:{y:{beginAtZero:true}}}});
+  charts.c16=new Chart(c16,{type:'line',data:{labels:M,datasets:[
+    {label:'到场率',data:[84.39,80.58,83.30,84.16,47.02],borderColor:BLUE,tension:.3},
+    {label:'通过率',data:[22.87,6.63,29.45,17.68,40.41],borderColor:GRN,tension:.3},
+    {label:'入职率',data:[86.17,127.27,82.64,49.07,54.55],borderColor:ORG,tension:.3},
+    {label:'邀约转化率',data:[16.63,6.80,20.27,7.30,10.36],borderColor:RED,tension:.3}
+  ]},options:{...COP,plugins:{...COP.plugins,tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+'%'}}},scales:{y:{ticks:{callback:v=>v+'%'}}}}});
+  charts.c17=new Chart(c17,{type:'bar',data:{labels:M,datasets:[
+    {label:'入职人数',data:[81,14,119,53,54],backgroundColor:BLUE+'CC',borderRadius:4,yAxisID:'y'},
+    {label:'结款(万)',data:[24.25,3.60,15.08,12.34,14.53],type:'line',borderColor:GRN,backgroundColor:GRN+'20',tension:.3,fill:true,yAxisID:'y1'}
+  ]},options:{...COP,scales:{y:{beginAtZero:true,position:'left',title:{display:true,text:'人数'}},y1:{beginAtZero:true,position:'right',title:{display:true,text:'万元'},grid:{drawOnChartArea:false},ticks:{callback:v=>v+'万'}}}}});
+  charts.c18=new Chart(c18,{type:'bar',data:{labels:M,datasets:[
+    {label:'2026人均结款(万)',data:[3.0,0.5,2.2,1.2,1.5],backgroundColor:BLUE+'CC',borderRadius:4},
+    {label:'2025人均结款(万)',data:[1.8,0.3,0.9,0.9,0.8],backgroundColor:'#9ca3af99',borderRadius:4}
+  ]},options:{...COP,scales:{y:{ticks:{callback:v=>v+'万'}}}}});
+}
+function renderCost(){if(window._c)return;window._c=true;
+  charts.c19=new Chart(c19,{type:'doughnut',data:{labels:['人工成本','租金水电','管理费用','招聘推广费','其他办公费'],datasets:[{data:[66.70,15.40,11.18,9.60,4.07],backgroundColor:CLR}]},options:{...COP,cutout:'55%',plugins:{...COP.plugins,legend:{position:'right',labels:{usePointStyle:true,padding:12,font:{size:11}}},tooltip:{callbacks:{label:c=>c.label+': '+c.parsed+'万'}}}}});
+  charts.c20=new Chart(c20,{type:'bar',data:{labels:M,datasets:[
+    {label:'人工成本(万)',data:[4.85,20.36,12.43,14.33,14.73],backgroundColor:BLUE+'CC',borderRadius:4},
+    {label:'租金水电(万)',data:[2.98,3.32,3.02,2.07,4.01],backgroundColor:GRN+'CC',borderRadius:4},
+    {label:'招聘推广(万)',data:[0,0,9.60,0,0],backgroundColor:RED+'CC',borderRadius:4},
+    {label:'管理费用(万)',data:[3.55,4.64,1.98,-1.89,2.90],backgroundColor:ORG+'CC',borderRadius:4},
+    {label:'其他(万)',data:[2.17,0.59,0.39,0.38,0.54],backgroundColor:PRP+'CC',borderRadius:4}
+  ]},options:{...COP,scales:{x:{stacked:true},y:{stacked:true,ticks:{callback:v=>v+'万'}}}}});
+}
+function renderOutsource(){if(window._os)return;window._os=true;
+  charts.c21=new Chart(c21,{type:'bar',data:{labels:M,datasets:[
+    {label:'全风险外包在岗(人)',data:[291,261,281,72,86],backgroundColor:BLUE+'CC',borderRadius:4},
+    {label:'转移外包在岗(人)',data:[0,0,145,219,147],backgroundColor:PRP+'CC',borderRadius:4}
+  ]},options:{...COP,scales:{y:{beginAtZero:true,ticks:{callback:v=>v+'人'}}}}});
+  charts.c22=new Chart(c22,{type:'line',data:{labels:M,datasets:[
+    {label:'外包合计在岗(人)',data:[291,261,426,291,233],borderColor:RED,backgroundColor:RED+'15',tension:.3,fill:true,borderWidth:2}
+  ]},options:{...COP,scales:{y:{beginAtZero:true,ticks:{callback:v=>v+'人'}}}}});
+}
+</script>
+</body>
+</html>
